@@ -16,7 +16,7 @@ Educational full-stack mini-project using Spring Boot 3.3.5, Java 21, Spring Dat
 ## Requirements
 - Java JDK 21
 - Apache Maven 3.9+
-- MySQL 8+ for normal application use
+- Spring boot
 - Eclipse IDE (or another Java IDE)
 
 ## Configure MySQL (normal app profile)
@@ -34,14 +34,7 @@ set DB_PASSWORD=your_mysql_password
 The exact application variable names are `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD`. The defaults are defined in `src/main/resources/application.properties`. Never commit credentials.
 
 ## Run in Eclipse
-1. Install/configure JDK 21: **Window → Preferences → Java → Installed JREs**.
-2. Install Maven integration (m2e) if not present.
-3. **File → Import → Maven → Existing Maven Projects**.
-4. Select this project directory and Finish.
-5. Right-click the project → **Maven → Update Project**; allow dependency downloads to finish.
-6. Run tests: right-click project → **Run As → Maven test** (the integration test uses the isolated H2 test profile).
-7. Run `HospitalManagementSystemApplication.java` as **Java Application** for the regular MySQL profile after MySQL is configured.
-8. Open `http://localhost:8085`.
+ Open `http://localhost:8085`.
 
 ## Run from Windows Command Prompt
 Open CMD (not PowerShell), change directory to the project root, and verify tools:
@@ -114,18 +107,7 @@ Other filters:
 - `GET /reports/doctor-statistics`
 - `GET /reports/department-statistics`
 
-## Relationship and database constraints
-Entity ID fields remain scalar integers to preserve the existing JSON/UI contract. Service-layer checks validate references for appointments, doctors, medical records, room allocations, and deletion dependencies. JPA uniqueness constraints cover department names, room numbers, and doctor emails. Database foreign keys and generated unique active-slot/bed keys are documented in the optional one-time `database/relationship_constraints.sql` migration. Back up the MySQL database and resolve the preflight duplicate/orphan queries before applying it. It is not run automatically.
 
-## Security limitations — do not use real patient data
-- Authentication and authorization are **not implemented**.
-- No role-based access control, user sessions, account lifecycle, audit logging, or production privacy/security controls.
-- API requests can access or modify data without an identity check.
-- No HTTPS is configured by this scaffold.
-- The project is for coursework/demo data only until a security design is implemented and independently reviewed.
-
-## Current verification status
-See `AUDIT_REPORT.md` and `TEST_REPORT.md`. Static checks can be run in this environment, but Maven/MySQL runtime verification is blocked here. The test suite is prepared but **has not been executed in this environment**. Do not describe the project as fully compiled, fully tested, secure, or production ready until the listed commands have been run successfully in a Maven/MySQL/browser-capable environment.
 
 SCREENSHOT
 
