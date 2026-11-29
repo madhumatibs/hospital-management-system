@@ -21,13 +21,11 @@ Educational full-stack hospital management application using Spring Boot 3.3.5, 
 **MySQL is not required.** The application uses H2 in embedded file mode. The database is created automatically in `database/hospital_management.mv.db` when the application starts. Data remains saved after the application is stopped and restarted.
 
 ## Run in Eclipse
-1. Install/configure JDK 21: **Window → Preferences → Java → Installed JREs**.
-2. **File → Import → Maven → Existing Maven Projects**.
-3. Select this project directory and Finish.
-4. Right-click the project → **Maven → Update Project**; allow dependencies to download.
-5. Run tests: right-click project → **Run As → Maven test**.
-6. Run `HospitalManagementSystemApplication.java` as **Java Application**.
-7. Open `http://localhost:8085`.
+
+. Right-click the project → **Maven → Update Project**; allow dependencies to download.
+. Run tests: right-click project → **Run As → Maven test**.
+. Run `HospitalManagementSystemApplication.java` as **Java Application**.
+. Open `http://localhost:8085`.
 
 No MySQL service, MySQL Workbench, database creation, or DB environment variables are needed.
 
