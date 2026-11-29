@@ -67,13 +67,6 @@ mvn spring-boot:run
 
 If Maven isn't recognized, install Apache Maven, add its `bin` directory to PATH, restart CMD, and retry. Eclipse may use its own embedded Maven, but command-line testing requires Maven on PATH.
 
-## Test database safety
-- `src/test/resources/application-test.properties` points to an in-memory H2 database named `hospital_test`.
-- It uses `spring.jpa.hibernate.ddl-auto=create-drop`; the schema is temporary and discarded after the test JVM exits.
-- The integration test is annotated `@ActiveProfiles("test")`; it does not use the normal MySQL `DB_URL` configuration.
-- Never add a real patient dataset to the test profile.
-- The test profile does not delete, alter, or connect to the production MySQL database.
-
 ## API base
 `http://localhost:8085/api/v1`
 
