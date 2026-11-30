@@ -89,15 +89,7 @@ Other filters:
 - `GET /reports/doctor-statistics`
 - `GET /reports/department-statistics`
 
-## Database scripts
-The `database/schema.sql`, `database/sample_data.sql`, and `database/relationship_constraints.sql` files are retained as reference artifacts from the earlier MySQL setup. They are MySQL-oriented scripts and are **not automatically executed** by the H2 application. The application creates/updates its schema from the JPA entities. Do not run those MySQL scripts against H2.
 
-## Security limitations — coursework/demo only
-- Authentication and authorization are not implemented.
-- No role-based access control, user sessions, account lifecycle, or production privacy/security controls.
-- API requests can access or modify data without an identity check.
-- H2 console is enabled for local development and should not be exposed publicly.
-- Do not use real patient data until security and privacy controls are implemented and reviewed.
 
-## Verification status
-The source and configuration have been updated for H2 file-based runtime. The ZIP archive and static configuration can be checked, but a Maven build and application startup must still be run in Eclipse or on a machine with Maven and Java 21. Do not consider the project runtime-verified until `mvn clean test` and `mvn clean package` succeed and the application starts at port 8085.
+
+
