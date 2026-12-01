@@ -1,22 +1,5 @@
 # 🏥 Hospital Management System
 
-\<p align="center">
-&#x20; A full-stack hospital management application built with Java 21 and Spring Boot.
-&#x20; \<br/>
-&#x20; Manage patients, doctors, appointments, departments, rooms, and medical records through a web-based interface.
-\</p>
-
-\<p align="center">
-&#x20; \<a href="[https://hospital-management-system-production-02046410.up.railway.app](https://hospital-management-system-production-02046410.up.railway.app)">
-&#x20;   \<img src="[https://img.shields.io/badge/Live%20Demo-Railway-success?style=for-the-badge&logo=railway](https://img.shields.io/badge/Live%20Demo-Railway-success?style=for-the-badge\&logo=railway)" alt="Live Demo"/>
-&#x20; \</a>
-&#x20; \<img src="[https://img.shields.io/badge/Java-21-orange?style=for-the-badge&logo=openjdk](https://img.shields.io/badge/Java-21-orange?style=for-the-badge\&logo=openjdk)" alt="Java 21"/>
-&#x20; \<img src="[https://img.shields.io/badge/Spring%20Boot-3.3.5-brightgreen?style=for-the-badge&logo=springboot](https://img.shields.io/badge/Spring%20Boot-3.3.5-brightgreen?style=for-the-badge\&logo=springboot)" alt="Spring Boot"/>
-&#x20; \<img src="[https://img.shields.io/badge/Database-H2-blue?style=for-the-badge](https://img.shields.io/badge/Database-H2-blue?style=for-the-badge)" alt="H2 Database"/>
-\</p>
-
----
-
 ## 🌐 Live Demo
 
 🚀 **Deployed Application:**
@@ -458,6 +441,17 @@ Through this project, I practiced:
 - 🧑‍💼 Admin and staff roles
 
 ---
+<img width="1887" height="916" alt="image" src="https://github.com/user-attachments/assets/272101ee-eb44-457b-8d6e-6d4914902b78" />
+<img width="1917" height="913" alt="image" src="https://github.com/user-attachments/assets/37498241-35c4-449d-9169-c17f252502bd" />
+<img width="1912" height="912" alt="image" src="https://github.com/user-attachments/assets/9d82354d-f96e-4477-9a68-1ee6f9081f3f" />
+<img width="1101" height="743" alt="image" src="https://github.com/user-attachments/assets/67969978-c080-4bdf-9853-7e91bfb79cdc" />
+<img width="1911" height="963" alt="image" src="https://github.com/user-attachments/assets/6eaa7d3c-eabb-4f3a-8ec5-b5016ef09af4" />
+<img width="1092" height="696" alt="image" src="https://github.com/user-attachments/assets/c8bd2a72-c820-4358-a7ca-bc8eb598f611" />
+<img width="1027" height="586" alt="image" src="https://github.com/user-attachments/assets/fa566621-6f72-4691-a951-ecba7c556f1e" />
+<img width="1092" height="668" alt="image" src="https://github.com/user-attachments/assets/a5caaef3-8360-4195-86c1-4c5844fcbe53" />
+<img width="1593" height="916" alt="image" src="https://github.com/user-attachments/assets/4a65c5b1-7108-4fd4-b1ce-1b9272aa0fbc" />
+<img width="1917" height="918" alt="image" src="https://github.com/user-attachments/assets/9f1e2528-6d35-4b98-bc36-0c6860049f99" />
+
 
 ## 👩‍💻 Author
 
