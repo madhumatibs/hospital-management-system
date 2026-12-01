@@ -179,35 +179,6 @@ Make sure you have the following installed:
 
 > **MySQL is not required.** This application uses an embedded H2 database.
 
----
-
-## 🚀 Getting Started
-
-### 1️⃣ Clone the Repository
-
-```bash
-git clone YOUR_REPOSITORY_URL
-```
-
-### 2️⃣ Navigate to the Project Folder
-
-```bash
-cd Hospital-Management-System
-```
-
-### 3️⃣ Build the Project
-
-```bash
-mvn clean install
-```
-
-### 4️⃣ Run the Application
-
-```bash
-mvn spring-boot:run
-```
-
-### 5️⃣ Open in Browser
 
 Visit:
 
@@ -221,17 +192,7 @@ The application uses an **embedded H2 database in file mode**.
 
 The database is automatically created when the application starts.
 
-### Database Details
 
-| Configuration | Value                                                                |
-| ------------- | -------------------------------------------------------------------- |
-| Database      | H2                                                                   |
-| Mode          | Embedded file mode                                                   |
-| JDBC URL      | `jdbc:h2:file:./database/hospital_management;DB_CLOSE_ON_EXIT=FALSE` |
-| Username      | `sa`                                                                 |
-| Password      | Blank (local coursework/demo setup)                                  |
-| Hibernate DDL | `update`                                                             |
-| Database File | `database/hospital_management.mv.db`                                 |
 
 ### Database Persistence
 
@@ -444,34 +405,46 @@ Through this project, I practiced:
 ## 📸 Screenshots
 
 ### 🏠 Hospital Dashboard
-![Dashboard](screenshots/dashboard.png)
+
+<img width="1887" height="916" alt="image" src="https://github.com/user-attachments/assets/272101ee-eb44-457b-8d6e-6d4914902b78" />
 
 ### 👥 Patient Management
-![Patient Management](screenshots/screenshot-2.png)
+
+<img width="1917" height="913" alt="image" src="https://github.com/user-attachments/assets/37498241-35c4-449d-9169-c17f252502bd" />
+
 
 ### 👨‍⚕️ Doctor Management
-![Doctor Management](screenshots/screenshot-3.png)
+
+<img width="1912" height="912" alt="image" src="https://github.com/user-attachments/assets/9d82354d-f96e-4477-9a68-1ee6f9081f3f" />
 
 ### 🏢 Department Management
-![Department Management](screenshots/screenshot-4.png)
+
+<img width="1101" height="743" alt="image" src="https://github.com/user-attachments/assets/67969978-c080-4bdf-9853-7e91bfb79cdc" />
 
 ### 📅 Appointment Management
-![Appointment Management](screenshots/screenshot-5.png)
+
+<img width="1911" height="963" alt="image" src="https://github.com/user-attachments/assets/6eaa7d3c-eabb-4f3a-8ec5-b5016ef09af4" />
 
 ### 🛏️ Room Management & Availability
-![Room Management](screenshots/screenshot-6.png)
+
+<img width="1092" height="696" alt="image" src="https://github.com/user-attachments/assets/c8bd2a72-c820-4358-a7ca-bc8eb598f611" />
 
 ### 🏨 Room Allocation Management
-![Room Allocation](screenshots/screenshot-7.png)
+
+<img width="1027" height="586" alt="image" src="https://github.com/user-attachments/assets/fa566621-6f72-4691-a951-ecba7c556f1e" />
 
 ### 🩺 Medical Records Management
-![Medical Records](screenshots/screenshot-8.png)
+
+<img width="1092" height="668" alt="image" src="https://github.com/user-attachments/assets/a5caaef3-8360-4195-86c1-4c5844fcbe53" />
 
 ### 📊 Hospital Reports & Statistics
-![Reports](screenshots/screenshot-9.png)
+
+<img width="1593" height="916" alt="image" src="https://github.com/user-attachments/assets/4a65c5b1-7108-4fd4-b1ce-1b9272aa0fbc" />
 
 ### 📋 Detailed Management View
-![Management View](screenshots/screenshot-10.png)
+
+<img width="1917" height="918" alt="image" src="https://github.com/user-attachments/assets/9f1e2528-6d35-4b98-bc36-0c6860049f99" />
+
 ## 👩‍💻 Author
 
 **Madhumati B S**
