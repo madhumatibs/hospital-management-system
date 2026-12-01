@@ -1,0 +1,9 @@
+target/
+.classpath
+.project
+.settings/
+.env
+
+# H2 file database (runtime data; do not commit patient/demo records)
+database/*.mv.db
+database/*.trace.db
