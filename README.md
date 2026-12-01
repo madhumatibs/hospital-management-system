@@ -81,14 +81,13 @@ The application follows a layered architecture:
 ### Method 1: Using Eclipse IDE
 
 1. Open Eclipse IDE.
-2. Import the project as an Existing Maven Project.
-3. Right-click the project.
-4. Select **Maven → Update Project**.
-5. Wait for Maven dependencies to download.
-6. Run tests using **Run As → Maven test**.
-7. Open `HospitalManagementSystemApplication.java`.
-8. Right-click and select **Run As → Java Application**.
-9. Open your browser and visit:
+2. Right-click the project.
+3. Select **Maven → Update Project**.
+4. Wait for Maven dependencies to download.
+5. Run tests using **Run As → Maven test**.
+6. Open `HospitalManagementSystemApplication.java`.
+7. Right-click and select **Run As → Java Application**.
+8. Open your browser and visit:
 
 ```text
 http://localhost:8085
@@ -125,29 +124,7 @@ The application uses an embedded H2 database in file mode.
 | Password | Blank |
 | Hibernate DDL | update |
 
-**Database URL:**
 
-```properties
-jdbc:h2:file:./database/hospital_management;DB_CLOSE_ON_EXIT=FALSE
-```
-
-The database file is automatically created when the application starts. Application data remains saved even after stopping and restarting the application.
-
-### H2 Database Console
-
-```text
-http://localhost:8085/h2-console
-```
-
-Connection details:
-
-```text
-JDBC URL: jdbc:h2:file:./database/hospital_management;DB_CLOSE_ON_EXIT=FALSE
-Username: sa
-Password: (leave blank)
-```
-
-The database file is excluded from Git using `.gitignore`. Back up the database file to preserve local records. Do not commit real patient information.
 
 ## 🔌 REST API Endpoints
 
