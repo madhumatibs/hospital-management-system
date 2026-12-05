@@ -537,8 +537,8 @@ function idField(name) {
 }
 
 
-function drawRows(name, rows) {
 
+function drawRows(name, rows) {
     const module = modules[name];
     const tbody = document.getElementById('tableRows');
 
@@ -554,14 +554,25 @@ function drawRows(name, rows) {
 
             <td class="text-nowrap">
                 <button class="btn btn-sm btn-light me-1"
-                    onclick="openEdit('${name}', ${row[idKey]})">
+                    onclick="openEdit('${name}', ${row[idKey]})"
+                    title="Edit">
                     <i class="bi bi-pencil"></i>
                 </button>
 
-                <button class="btn btn-sm btn-light text-danger"
-                    onclick="removeRecord('${name}', ${row[idKey]})">
+                <button class="btn btn-sm btn-light text-danger me-1"
+                    onclick="removeRecord('${name}', ${row[idKey]})"
+                    title="Delete">
                     <i class="bi bi-trash"></i>
                 </button>
+
+                ${name === 'medical-records' ? `
+                    <button class="btn btn-sm btn-primary"
+                        onclick="printMedicalReport(${row[idKey]})"
+                        title="Print Medical Report">
+                        <i class="bi bi-printer"></i>
+                        Print
+                    </button>
+                ` : ''}
             </td>
         </tr>
     `).join('');
@@ -954,22 +965,34 @@ async function buildForm(name, row = {}) {
 
         } else {
 
-            let extra = '';
+			let extra = '';
 
-            if (key === 'age') {
-                extra = 'min="0" max="120"';
-            } else if (type === 'number') {
-                extra = 'min="1"';
-            }
+			let inputType = type;
+
+			if (key === 'phoneNumber' || key === 'departmentContact') {
+			    inputType = 'tel';
+
+			    extra = `
+			        inputmode="numeric"
+			        pattern="[6-9][0-9]{9}"
+			        minlength="10"
+			        maxlength="10"
+			        title="Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9"
+			    `;
+			} else if (key === 'age') {
+			    extra = 'min="0" max="120"';
+			} else if (type === 'number') {
+			    extra = 'min="1"';
+			}
 
             input = `
-                <input class="form-control"
-                    id="field-${key}"
-                    name="${key}"
-                    type="${type}"
-                    value="${esc(value)}"
-                    ${extra}
-                    ${optional ? '' : 'required'}>
+			<input class="form-control"
+			    id="field-${key}"
+			    name="${key}"
+			    type="${inputType}"
+			    value="${esc(value)}"
+			    ${extra}
+			    ${optional ? '' : 'required'}>
             `;
         }
 
@@ -1656,4 +1679,217 @@ document.addEventListener('DOMContentLoaded', () => {
     );
 
     switchModule('dashboard');
+	
 });
+
+
+function printMedicalReport(recordId) {
+
+    // Find the selected medical record using its ID
+    const record = (window._rows || []).find(row =>
+        String(row.recordId) === String(recordId)
+    );
+
+    if (!record) {
+        alert('Medical record not found. Please refresh the Medical Records page.');
+        return;
+    }
+
+    // Get the patient linked to this medical record
+    const patient = lookupCache.patients.find(patient =>
+        String(patient.patientId) === String(record.patientId)
+    );
+
+    // Get the doctor linked to this medical record
+    const doctor = lookupCache.doctors.find(doctor =>
+        String(doctor.doctorId) === String(record.doctorId)
+    );
+
+    // Dynamic patient and doctor details
+    const patientName = patient?.patientName || 'Not available';
+    const patientAge = patient?.age ?? 'Not available';
+    const patientGender = patient?.gender || 'Not available';
+    const patientAilment = patient?.ailment || 'Not available';
+
+    const doctorName = doctor?.doctorName || 'Not available';
+    const doctorSpecialization = doctor?.specialization || 'Not available';
+
+    const recordDate = record.recordDate || 'Not available';
+    const diagnosis = record.diagnosis || 'Not available';
+    const treatment = record.treatment || 'Not available';
+    const medicalNotes = record.medicalNotes || 'Not available';
+
+    // Open a new window for the report
+    const printWindow = window.open('', '_blank');
+
+    if (!printWindow) {
+        alert('Please allow pop-ups to print the medical report.');
+        return;
+    }
+
+    // Create the report using the selected record's data
+    printWindow.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Medical Report - ${esc(patientName)}</title>
+
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    margin: 35px;
+                    color: #222;
+                }
+
+                .header {
+                    text-align: center;
+                    border-bottom: 2px solid #1d4ed8;
+                    padding-bottom: 15px;
+                    margin-bottom: 25px;
+                }
+
+                .header h1 {
+                    color: #1d4ed8;
+                    margin-bottom: 5px;
+                }
+
+                h2 {
+                    color: #1d4ed8;
+                    font-size: 18px;
+                    margin-top: 25px;
+                }
+
+                table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    margin-top: 10px;
+                }
+
+                th, td {
+                    border: 1px solid #ccc;
+                    padding: 10px;
+                    text-align: left;
+                }
+
+                th {
+                    background: #f1f5f9;
+                    width: 30%;
+                }
+
+                .notes {
+                    border: 1px solid #ccc;
+                    padding: 12px;
+                    min-height: 60px;
+                    white-space: pre-wrap;
+                }
+
+                .signature {
+                    margin-top: 70px;
+                    text-align: right;
+                }
+
+                .footer {
+                    margin-top: 30px;
+                    text-align: center;
+                    font-size: 12px;
+                    color: #666;
+                }
+
+                @media print {
+                    body {
+                        margin: 15mm;
+                    }
+
+                    button {
+                        display: none;
+                    }
+                }
+            </style>
+        </head>
+
+        <body>
+
+            <div class="header">
+                <h1>CarePoint Hospital</h1>
+                <p>Medical Report</p>
+            </div>
+
+            <h2>Patient Information</h2>
+
+            <table>
+                <tr>
+                    <th>Patient ID</th>
+                    <td>${esc(record.patientId)}</td>
+                </tr>
+                <tr>
+                    <th>Patient Name</th>
+                    <td>${esc(patientName)}</td>
+                </tr>
+                <tr>
+                    <th>Age</th>
+                    <td>${esc(patientAge)}</td>
+                </tr>
+                <tr>
+                    <th>Gender</th>
+                    <td>${esc(patientGender)}</td>
+                </tr>
+                <tr>
+                    <th>Ailment</th>
+                    <td>${esc(patientAilment)}</td>
+                </tr>
+            </table>
+
+            <h2>Medical Record Information</h2>
+
+            <table>
+                <tr>
+                    <th>Record ID</th>
+                    <td>${esc(record.recordId)}</td>
+                </tr>
+                <tr>
+                    <th>Record Date</th>
+                    <td>${esc(recordDate)}</td>
+                </tr>
+                <tr>
+                    <th>Doctor</th>
+                    <td>${esc(doctorName)}</td>
+                </tr>
+                <tr>
+                    <th>Specialization</th>
+                    <td>${esc(doctorSpecialization)}</td>
+                </tr>
+                <tr>
+                    <th>Diagnosis</th>
+                    <td>${esc(diagnosis)}</td>
+                </tr>
+                <tr>
+                    <th>Treatment</th>
+                    <td>${esc(treatment)}</td>
+                </tr>
+            </table>
+
+            <h2>Medical Notes</h2>
+
+            <div class="notes">${esc(medicalNotes)}</div>
+
+            <div class="signature">
+                ___________________________<br>
+                Doctor's Signature
+            </div>
+
+            <div class="footer">
+                This report contains confidential patient information.
+            </div>
+
+            <script>
+                window.onload = function() {
+                    window.print();
+                };
+            <\/script>
+
+        </body>
+        </html>
+    `);
+
+    printWindow.document.close();
+}
