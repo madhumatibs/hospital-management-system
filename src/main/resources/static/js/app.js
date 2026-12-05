@@ -1,10 +1,12 @@
 'use strict';
 
-// Use relative /api/v1 when served by Spring Boot (port 8085),
-// or fallback to http://localhost:8085/api/v1 if opened via Live Server.
-const API = window.location.port === '8085' || !window.location.port
-    ? '/api/v1'
-    : 'http://localhost:8085/api/v1';
+// Use relative /api/v1 when served by Spring Boot on any port,
+// or fallback to http://localhost:8085/api/v1 if opened via file:// or Live Server.
+const isStaticDevServer = window.location.protocol === 'file:'
+    || ['5500', '5501'].includes(window.location.port);
+const API = isStaticDevServer
+    ? 'http://localhost:8085/api/v1'
+    : '/api/v1';
 
 const MEDICAL_SPECIALIZATIONS = [
     'Cardiology',
@@ -1061,6 +1063,7 @@ async function buildForm(name, row = {}) {
             label: 'Assigned Doctor',
             initialDoctor: selectedPatientDoctor,
             onlyAvailable: true,
+            requireSpecialization: true,
             helperText: 'Only available doctors matching the selected specialization will appear.'
         });
     }
@@ -1075,7 +1078,8 @@ async function buildForm(name, row = {}) {
             label: 'Doctor Name',
             initialDoctor: selectedAppointmentDoctor,
             onlyAvailable: false,
-            helperText: 'Select a specialization to filter matching doctors.'
+            requireSpecialization: false,
+            helperText: 'Optionally filter doctors by specialization, or choose from all doctors.'
         });
 
         // Toggle custom reason input when "Other" is selected
@@ -1115,14 +1119,44 @@ function setupCascadingDoctorDropdown({
     label,
     initialDoctor,
     onlyAvailable,
+    requireSpecialization = true,
     helperText
 }) {
-    const specializationSelect =
+    let specializationSelect =
         form.querySelector('#field-ailment');
 
     if (!specializationSelect) {
-        console.error('Ailment dropdown not found');
-        return;
+        const specializationOptions = [...new Set([
+            ...MEDICAL_SPECIALIZATIONS,
+            ...doctors
+                .map(doctor => doctor.specialization?.trim())
+                .filter(Boolean)
+        ])].sort((a, b) => a.localeCompare(b));
+
+        const initialSpec = initialDoctor?.specialization?.trim() || '';
+
+        form.insertAdjacentHTML('beforeend', `
+            <div class="col-md-6">
+                <label class="form-label" for="field-doctorSpecialization">
+                    Doctor Specialization
+                </label>
+
+                <select class="form-select"
+                    id="field-doctorSpecialization"
+                    name="doctorSpecialization">
+                    <option value="">All Specializations</option>
+                    ${specializationOptions.map(spec => `
+                        <option value="${esc(spec)}"
+                            ${initialSpec.toLowerCase() === spec.toLowerCase() ? 'selected' : ''}>
+                            ${esc(spec)}
+                        </option>
+                    `).join('')}
+                </select>
+            </div>
+        `);
+
+        specializationSelect =
+            form.querySelector('#field-doctorSpecialization');
     }
 
     form.insertAdjacentHTML('beforeend', `
@@ -1136,7 +1170,7 @@ function setupCascadingDoctorDropdown({
                 name="${esc(selectName)}"
                 required
                 disabled>
-                <option value="">Select an ailment first</option>
+                <option value="">${requireSpecialization ? 'Select an ailment first' : 'Select Doctor'}</option>
             </select>
 
             <small class="text-muted">
@@ -1155,11 +1189,15 @@ function setupCascadingDoctorDropdown({
             specializationSelect.value.trim().toLowerCase();
 
         const matchingDoctors = doctors.filter(doctor => {
-            const matchesSpec =
-                doctor.specialization?.trim().toLowerCase()
-                === specialization;
+            if (specialization) {
+                const matchesSpec =
+                    doctor.specialization?.trim().toLowerCase()
+                    === specialization;
 
-            if (!matchesSpec) {
+                if (!matchesSpec) {
+                    return false;
+                }
+            } else if (requireSpecialization) {
                 return false;
             }
 
@@ -1175,9 +1213,9 @@ function setupCascadingDoctorDropdown({
 
         const defaultOption = document.createElement('option');
         defaultOption.value = '';
-        defaultOption.textContent = specialization
-            ? 'Select Doctor'
-            : 'Select an ailment first';
+        defaultOption.textContent = !specialization && requireSpecialization
+            ? 'Select an ailment first'
+            : 'Select Doctor';
 
         doctorSelect.appendChild(defaultOption);
 
@@ -1185,20 +1223,24 @@ function setupCascadingDoctorDropdown({
             const option = document.createElement('option');
 
             option.value = doctor.doctorId;
-            option.textContent = doctor.doctorName;
+            option.textContent = doctor.specialization
+                ? `${doctor.doctorName} — ${doctor.specialization}`
+                : doctor.doctorName;
 
             doctorSelect.appendChild(option);
         });
 
         doctorSelect.disabled = matchingDoctors.length === 0;
 
-        if (matchingDoctors.length === 0 && specialization) {
-            defaultOption.textContent = onlyAvailable
-                ? 'No available doctors found'
-                : 'No doctors found for this specialization';
+        if (matchingDoctors.length === 0 && (specialization || !requireSpecialization)) {
+            defaultOption.textContent = doctors.length === 0
+                ? 'No doctors available (add a doctor first)'
+                : onlyAvailable
+                    ? 'No available doctors found'
+                    : 'No doctors found for this specialization';
         }
 
-        if (currentPreselectedDoctor && specialization) {
+        if (currentPreselectedDoctor && (specialization || !requireSpecialization)) {
             const existingDoctor = matchingDoctors.find(doctor =>
                 String(doctor.doctorId) ===
                 String(currentPreselectedDoctor.doctorId)

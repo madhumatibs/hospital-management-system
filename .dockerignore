@@ -1,0 +1,8 @@
+target/
+.git/
+.settings/
+.classpath
+.project
+.env
+database/
+test_backup/
