@@ -41,19 +41,19 @@ const APPOINTMENT_REASONS = [
 ];
 
 const modules = {
-    patients: {
-        title: 'Patients',
-        endpoint: 'patients',
-        icon: 'people',
-        fields: [
-            ['patientName', 'Patient Name', 'text'],
-            ['age', 'Age', 'number'],
-            ['gender', 'Gender', 'select:Male,Female,Other'],
-            ['admissionDate', 'Admission Date', 'date'],
-            ['ailment', 'Ailment', 'text'],
-            ['assignedDoctor', 'Assigned Doctor', 'text']
-        ]
-    },
+	patients: {
+	    title: 'Patients',
+	    endpoint: 'patients',
+	    icon: 'people',
+	    fields: [
+	        ['patientName', 'Patient Name', 'text'],
+	        ['age', 'Age', 'number'],
+	        ['gender', 'Gender', 'radio:Male,Female,Other'],
+	        ['admissionDate', 'Admission Date', 'date'],
+	        ['ailment', 'Ailment', 'select:Cardiology,Dermatology,Diabetes,Fever,General Checkup,Heart Disease,Hypertension,Orthopedic Problem,Respiratory Problem'],
+	        
+	    ]
+	},
 
     doctors: {
         title: 'Doctors',
@@ -776,6 +776,30 @@ async function buildForm(name, row = {}) {
 
                 </select>
             `;
+			} else if (type.startsWith('radio:')) {
+			    const options = type.substring(6).split(',');
+
+			    input = `
+			        <div class="d-flex gap-3">
+			            ${options.map(option => `
+			                <div class="form-check">
+			                    <input
+			                        class="form-check-input"
+			                        type="radio"
+			                        name="${key}"
+			                        id="field-${key}-${option}"
+			                        value="${option}"
+			                        ${String(value) === option ? 'checked' : ''}
+			                        required>
+			                    <label
+			                        class="form-check-label"
+			                        for="field-${key}-${option}">
+			                        ${option}
+			                    </label>
+			                </div>
+			            `).join('')}
+			        </div>
+			    `;
 
         } else if (type === 'select-specialization') {
 
@@ -1012,6 +1036,17 @@ async function buildForm(name, row = {}) {
 
     form.innerHTML = formHtml;
 
+	// Patient name validation: allow only A-Z and a-z
+	if (name === 'patients') {
+	    const patientNameInput = document.getElementById('field-patientName');
+
+	    if (patientNameInput) {
+	        patientNameInput.addEventListener('input', function () {
+	            this.value = this.value.replace(/[^a-zA-Z]/g, '');
+	        });
+	    }
+	}
+
     // ======================================
     // CASCADING SPECIALIZATION -> DOCTOR (PATIENTS & APPOINTMENTS)
     // ======================================
@@ -1082,52 +1117,17 @@ function setupCascadingDoctorDropdown({
     onlyAvailable,
     helperText
 }) {
+    const specializationSelect =
+        form.querySelector('#field-ailment');
 
-    const specializations = [
-        ...new Set(
-            doctors
-                .map(doctor => doctor.specialization?.trim())
-                .filter(Boolean)
-        )
-    ].sort();
-
-    const selectedSpecialization = initialDoctor?.specialization || '';
-    const hasDoctors = doctors.length > 0;
+    if (!specializationSelect) {
+        console.error('Ailment dropdown not found');
+        return;
+    }
 
     form.insertAdjacentHTML('beforeend', `
-
         <div class="col-md-6">
-
-            <label class="form-label"
-                for="doctorSpecializationFilter">
-                Doctor Specialization
-            </label>
-
-            <select class="form-select"
-                id="doctorSpecializationFilter"
-                required
-                ${!hasDoctors ? 'disabled' : ''}>
-
-                <option value="">
-                    ${!hasDoctors ? 'No doctors available' : 'Select Specialization'}
-                </option>
-
-                ${specializations.map(specialization => `
-                    <option value="${esc(specialization)}"
-                        ${selectedSpecialization.toLowerCase() === specialization.toLowerCase()
-                            ? 'selected' : ''}>
-                        ${esc(specialization)}
-                    </option>
-                `).join('')}
-
-            </select>
-
-        </div>
-
-        <div class="col-md-6">
-
-            <label class="form-label"
-                for="${esc(selectId)}">
+            <label class="form-label" for="${esc(selectId)}">
                 ${esc(label)}
             </label>
 
@@ -1136,23 +1136,14 @@ function setupCascadingDoctorDropdown({
                 name="${esc(selectName)}"
                 required
                 disabled>
-
-                <option value="">
-                    Select a specialization first
-                </option>
-
+                <option value="">Select an ailment first</option>
             </select>
 
             <small class="text-muted">
                 ${esc(helperText)}
             </small>
-
         </div>
-
     `);
-
-    const specializationSelect =
-        document.getElementById('doctorSpecializationFilter');
 
     const doctorSelect =
         document.getElementById(selectId);
@@ -1160,19 +1151,21 @@ function setupCascadingDoctorDropdown({
     let currentPreselectedDoctor = initialDoctor;
 
     function updateDoctorDropdown() {
-
         const specialization =
             specializationSelect.value.trim().toLowerCase();
 
         const matchingDoctors = doctors.filter(doctor => {
-
             const matchesSpec =
-                doctor.specialization?.trim().toLowerCase() === specialization;
+                doctor.specialization?.trim().toLowerCase()
+                === specialization;
 
-            if (!matchesSpec) return false;
+            if (!matchesSpec) {
+                return false;
+            }
 
             if (onlyAvailable) {
-                return doctor.availabilityStatus?.trim().toLowerCase() === 'available';
+                return doctor.availabilityStatus
+                    ?.trim().toLowerCase() === 'available';
             }
 
             return true;
@@ -1184,20 +1177,15 @@ function setupCascadingDoctorDropdown({
         defaultOption.value = '';
         defaultOption.textContent = specialization
             ? 'Select Doctor'
-            : 'Select a specialization first';
+            : 'Select an ailment first';
 
         doctorSelect.appendChild(defaultOption);
 
         matchingDoctors.forEach(doctor => {
-
             const option = document.createElement('option');
+
             option.value = doctor.doctorId;
-
-            const statusBadge = !onlyAvailable && doctor.availabilityStatus
-                ? ` (${doctor.availabilityStatus})`
-                : '';
-
-            option.textContent = `${doctor.doctorName}${statusBadge}`;
+            option.textContent = doctor.doctorName;
 
             doctorSelect.appendChild(option);
         });
@@ -1207,15 +1195,13 @@ function setupCascadingDoctorDropdown({
         if (matchingDoctors.length === 0 && specialization) {
             defaultOption.textContent = onlyAvailable
                 ? 'No available doctors found'
-                : 'No doctors found for specialization';
+                : 'No doctors found for this specialization';
         }
 
-        // Retain existing doctor when editing
-        if (currentPreselectedDoctor && specialization &&
-            currentPreselectedDoctor.specialization?.trim().toLowerCase() === specialization) {
-
+        if (currentPreselectedDoctor && specialization) {
             const existingDoctor = matchingDoctors.find(doctor =>
-                String(doctor.doctorId) === String(currentPreselectedDoctor.doctorId)
+                String(doctor.doctorId) ===
+                String(currentPreselectedDoctor.doctorId)
             );
 
             if (existingDoctor) {
@@ -1231,8 +1217,6 @@ function setupCascadingDoctorDropdown({
 
     updateDoctorDropdown();
 }
-
-
 // ======================================
 // SAVE RECORD
 // ======================================
