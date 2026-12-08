@@ -3,12 +3,16 @@
 
 🚀 Deployed Application:
 [https://hospital-management-system-production-745323d6.up.railway.app](https://hospital-management-system-production-745323d6.up.railway.app/)
+
+
 📌 About the Project
 The Hospital Management System is an educational full-stack web application developed to simplify and organize hospital operations.
 
 The application provides functionality for managing patient records, doctors, departments, appointments, rooms, room allocations, and medical records. It also includes dashboards, reporting features, filtering options, validation, and database relationship management.
 
 The project uses a layered architecture with Spring Boot, Spring Data JPA, DTO-based request/response mapping, and an embedded H2 database for persistent storage.
+
+
 ✨ Features
 📊 Dashboard
 - Dashboard summary and statistics
