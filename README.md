@@ -1,5 +1,6 @@
 🏥 Hospital Management System
-🌐 Live Demo
+
+
 🚀 Deployed Application:
 [https://hospital-management-system-production-745323d6.up.railway.app](https://hospital-management-system-production-745323d6.up.railway.app/)
 📌 About the Project
